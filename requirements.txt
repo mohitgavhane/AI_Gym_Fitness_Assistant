@@ -1,0 +1,9 @@
+fastapi
+uvicorn
+streamlit
+opencv-python
+mediapipe
+numpy
+pandas
+matplotlib
+requests
