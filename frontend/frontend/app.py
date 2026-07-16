@@ -213,7 +213,7 @@ elif page == "Workout History":
     st.header("Workout History")
 
     response = requests.get(
-        "http://127.0.0.1:8000/workouts"
+        "https://ai-gym-fitness-assistant-1dtc.onrender.com/workouts"
     )
 
     data = response.json()
@@ -243,7 +243,7 @@ elif page == "Workout History":
         if st.button("Delete Workout"):
 
             response = requests.delete(
-                f"http://127.0.0.1:8000/delete_workout/{delete_id}"
+                f"https://ai-gym-fitness-assistant-1dtc.onrender.com/delete_workout/{delete_id}"
             )
 
             if response.status_code == 200:
@@ -276,7 +276,7 @@ elif page == "Workout History":
     if st.button("Save Workout"):
 
         response = requests.post(
-            "http://127.0.0.1:8000/save_workout",
+            "https://ai-gym-fitness-assistant-1dtc.onrender.com/save_workout",
             params={
                 "name": name,
                 "pushups": pushups,
