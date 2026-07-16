@@ -1,12 +1,37 @@
 from fastapi import FastAPI
 import sqlite3
+
 app = FastAPI()
+
+
+# Create database and table automatically
+def init_db():
+    conn = sqlite3.connect("fitness.db")
+    cursor = conn.cursor()
+
+    cursor.execute("""
+        CREATE TABLE IF NOT EXISTS workouts (
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            name TEXT,
+            pushups INTEGER,
+            squats INTEGER
+        )
+    """)
+
+    conn.commit()
+    conn.close()
+
+
+# Run when API starts
+init_db()
+
 
 @app.get("/")
 def home():
     return {
         "message": "Welcome to AI Gym Fitness Assistant API"
     }
+
 
 @app.get("/bmi")
 def bmi(weight: float, height: float):
@@ -28,7 +53,6 @@ def bmi(weight: float, height: float):
     }
 
 
-
 @app.post("/save_workout")
 def save_workout(name: str, pushups: int, squats: int):
 
@@ -48,6 +72,7 @@ def save_workout(name: str, pushups: int, squats: int):
 
     return {"message": "Workout Saved Successfully"}
 
+
 @app.get("/workouts")
 def get_workouts():
 
@@ -55,7 +80,6 @@ def get_workouts():
     cursor = conn.cursor()
 
     cursor.execute("SELECT * FROM workouts")
-
     data = cursor.fetchall()
 
     conn.close()
@@ -63,6 +87,8 @@ def get_workouts():
     return {
         "workouts": data
     }
+
+
 @app.delete("/delete_workout/{id}")
 def delete_workout(id: int):
 
